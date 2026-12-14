@@ -16,18 +16,20 @@ const navLinks = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <motion.nav
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6 }}
-      className="fixed top-0 left-0 z-50 w-full border-b border-white/10 bg-[#08090d]/90 backdrop-blur-xl"
+      className="fixed top-0 left-0 z-50 w-full border-b border-white/10 bg-[#08090d]/95 backdrop-blur-xl"
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
 
         {/* Logo */}
-        <a href="#home" className="text-2xl font-bold tracking-tight">
-          RUBESH S<span className="text-violet-500">.</span>
+        <a href="#home" onClick={closeMenu} className="text-2xl font-bold tracking-tight">
+          RS<span className="text-violet-500">.</span>
         </a>
 
         {/* Desktop navigation */}
@@ -54,10 +56,12 @@ export default function Navbar() {
 
         {/* Mobile menu button */}
         <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="text-white lg:hidden"
-          aria-label="Toggle menu"
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          className="relative z-[60] text-white lg:hidden"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
         >
           {menuOpen ? <X size={25} /> : <Menu size={25} />}
         </button>
@@ -67,22 +71,33 @@ export default function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-white/10 lg:hidden"
+            id="mobile-navigation"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="absolute left-0 top-full w-full border-t border-white/10 bg-[#08090d] shadow-xl lg:hidden"
           >
             <div className="flex flex-col gap-5 px-6 py-6">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="text-gray-300 transition hover:text-violet-400"
+                  onClick={closeMenu}
+                  className="block py-1 text-base text-gray-300 transition hover:text-violet-400"
                 >
                   {link.name}
                 </a>
               ))}
+
+              <a
+                href="#contact"
+                onClick={closeMenu}
+                className="flex items-center justify-center gap-2 rounded-full bg-violet-600 px-5 py-3 text-sm font-medium hover:bg-violet-500"
+              >
+                Let's Talk
+                <ArrowUpRight size={16} />
+              </a>
             </div>
           </motion.div>
         )}
