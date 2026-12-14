@@ -29,7 +29,7 @@ export default function Navbar() {
 
         {/* Logo */}
         <a href="#home" onClick={closeMenu} className="text-2xl font-bold tracking-tight">
-          RS<span className="text-violet-500">.</span>
+          RUBESH S<span className="text-violet-500">.</span>
         </a>
 
         {/* Desktop navigation */}
